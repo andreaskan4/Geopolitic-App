@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151a22" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="The latest opinion polls and election results for countries around the world." />
+    <title>Geopolitics: polls and elections worldwide</title>
+    <script>
+      // Start the API requests this page needs while the app's JavaScript is still downloading;
+      // lib/api.ts picks the responses up. Saves a full round of requests on first load.
+      // No entrance animations on the first paint (see .first-load in styles.css).
+      document.documentElement.classList.add('first-load');
+      (function () {
+        var p = location.pathname, m, urls = ['/api/countries', '/api/meta', '/api/auth/me', '/api/party-logos'];
+        if (p === '/') urls.push('/api/polls/latest?limit=26');
+        else if ((m = p.match(/^\/c\/([A-Za-z]{3})\/?$/)) && !/[?&]series=/.test(location.search)) {
+          // A country's Polls tab: as soon as the country arrives, ask for its current polling series.
+          var iso = m[1].toUpperCase(), country = fetch('/api/countries/' + iso, { headers: { Accept: 'application/json' } });
+          (window.__early = window.__early || {})['/api/countries/' + iso] = country;
+          country.then(function (r) { return r.ok ? r.clone().json() : null; }).then(function (d) {
+            var u = d && d.currentSeriesId && '/api/series/' + d.currentSeriesId + '/polls';
+            if (u && !(u in window.__early)) window.__early[u] = fetch(u, { headers: { Accept: 'application/json' } });
+          }).catch(function () {});
+        }
+        else if ((m = p.match(/^\/c\/([A-Za-z]{3})(\/|$)/))) urls.push('/api/countries/' + m[1].toUpperCase());
+        else if ((m = p.match(/^\/party\/(\d+)/))) urls.push('/api/parties/' + m[1]);
+        else if ((m = p.match(/^\/election\/(\d+)/))) urls.push('/api/elections/' + m[1]);
+        // Code for the page being opened (filled in by the build, see routeChunks in vite.config.ts).
+        var chunks = /*ROUTE_CHUNKS*/{}, want = [];
+        if (/^\/c\/[A-Za-z]{3}(\/|$)/.test(p)) want = want.concat(chunks.country || []);
+        if (/^\/c\/[A-Za-z]{3}\/?$/.test(p)) want = want.concat(chunks.countryPolls || []);
+        if (/^\/party\/\d+/.test(p)) want = want.concat(chunks.party || []);
+        want.forEach(function (href) {
+          var l = document.createElement('link');
+          l.rel = 'modulepreload'; l.href = href;
+          document.head.appendChild(l);
+        });
+        if (!window.fetch) return;
+        var early = (window.__early = window.__early || {});
+        urls.forEach(function (u) { early[u] = fetch(u, { headers: { Accept: 'application/json' } }); });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

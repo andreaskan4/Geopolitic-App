@@ -1,0 +1,42 @@
+{
+  "name": "@geo/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "NODE_ENV=production tsx src/index.ts",
+    "build": "tsc --noEmit -p .",
+    "typecheck": "tsc --noEmit -p .",
+    "ingest": "tsx src/ingest/run.ts all",
+    "ingest:history": "tsx src/ingest/run.ts history",
+    "ingest:regions": "tsx src/ingest/run.ts regions",
+    "ingest:info": "tsx src/ingest/run.ts info",
+    "ingest:profiles": "tsx src/ingest/run.ts info --no-members",
+    "ingest:polls": "tsx src/ingest/run.ts polls",
+    "ingest:polls:fresh": "tsx src/ingest/run.ts polls --fresh",
+    "test": "vitest run",
+    "ingest:logos": "tsx src/ingest/run.ts logos",
+    "ingest:parties": "tsx src/ingest/run.ts parties",
+    "ingest:world": "tsx src/ingest/run.ts world"
+  },
+  "dependencies": {
+    "@fastify/compress": "^9.4.2",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/static": "^11.0.0",
+    "@geo/shared": "*",
+    "@types/geojson": "^7946.0.16",
+    "@types/topojson-client": "^3.1.5",
+    "cheerio": "^1.2.0",
+    "csv-parse": "^7.0.3",
+    "fastify": "^5.12.8",
+    "topojson-client": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

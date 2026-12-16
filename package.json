@@ -1,0 +1,35 @@
+{
+  "name": "geopolitics",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "ingest": "npm run ingest -w server",
+    "ingest:polls": "npm run ingest:polls -w server",
+    "ingest:polls:fresh": "npm run ingest:polls:fresh -w server",
+    "ingest:history": "npm run ingest:history -w server",
+    "ingest:regions": "npm run ingest:regions -w server",
+    "ingest:info": "npm run ingest:info -w server",
+    "ingest:profiles": "npm run ingest:profiles -w server",
+    "ingest:logos": "npm run ingest:logos -w server",
+    "ingest:parties": "npm run ingest:parties -w server",
+    "ingest:world": "npm run ingest:world -w server",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "test": "npm test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "test:e2e": "playwright test -c web/playwright.config.ts",
+    "test:e2e:report": "playwright show-report web/e2e/.report"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

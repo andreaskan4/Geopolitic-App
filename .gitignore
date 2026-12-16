@@ -1,0 +1,11 @@
+node_modules/
+dist/
+server/data/*.db
+server/data/*.db-*
+server/data/cache/
+server/data/logos/
+*.log
+.DS_Store
+web/e2e/.results/
+web/e2e/.report/
+web/e2e/.report-json/
